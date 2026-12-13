@@ -1,0 +1,19 @@
+// Copyright 2026 Luis Llamas. SPDX-License-Identifier: Apache-2.0
+// All tunable values live here. The renderer (Scene.cpp) has no Arduino
+// dependency, so the same numbers drive the desktop simulator.
+#pragma once
+#include <stdint.h>
+
+namespace config {
+
+// ---- Display --------------------------------------------------------------
+constexpr uint8_t  Brightness      = 200;   // backlight, 0-255
+constexpr uint8_t  Rotation        = 1;     // landscape
+constexpr uint8_t  StripRows       = 8;     // rows per DMA strip (two strips are double-buffered)
+constexpr uint32_t MinFrameMs      = 50;    // cap at ~20 FPS; slower boards just run slower
+constexpr bool     PrintFps        = true;  // report frame time on the serial monitor
+
+constexpr uint32_t TwilightMs = 4000;
+constexpr uint32_t BreezeMs = 5000;
+
+}  // namespace config
